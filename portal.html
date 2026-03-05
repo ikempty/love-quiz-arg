@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Quiz | Candidate Terminal</title>
+  <link rel="stylesheet" href="styles/arg.css">
+</head>
+<body class="theme-secure has-page-search portal-page">
+  <div class="page">
+    <div class="page-search-dock">
+      <div class="page-search-shell">
+        <a id="portalTopLink" class="page-search-back" href="index.html" hidden>TOP</a>
+        <input id="globalSearchInput" class="page-search-input" type="text" autocomplete="off" placeholder="Search...">
+        <button id="globalSearchButton" class="page-search-run" type="button">Search</button>
+      </div>
+      <p id="globalSearchState" class="search-inline-state" hidden>無効</p>
+    </div>
+
+    <header class="mission-header">
+      <div class="mission-header-left"></div>
+      <h1 class="mission-header-center">Candidate Terminal</h1>
+      <div class="mission-header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <main class="stack">
+      <section class="card stack portal-assignment-card">
+        <div class="portal-assignment-viewer">
+          <article class="portal-assignment-sheet">
+            <p class="portal-assignment-kicker">課題通知書</p>
+            <h2>「某レストラン」の所在地特定</h2>
+            <p>本課題は、実際に発生した重大事件の捜査資料を候補者評価用に再編集したものである。</p>
+            <ul>
+              <li>内部資料を辿り、現場所在地を特定せよ。</li>
+              <li>提示された断片情報のみを用い、推測ではなく照合で回答せよ。</li>
+              <li>本課題は重大事件捜査資料であり、閲覧・入力・滞在時間は全て記録対象である。</li>
+            </ul>
+            <p class="portal-assignment-note">照会・説明は行わない。回答は下部の解答欄へ提出せよ。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card stack portal-answer-card">
+        <label for="locationInput" class="small">Answer</label>
+        <input id="locationInput" class="input" type="text" autocomplete="off" placeholder="町名 区 番地">
+        <div class="inline-row">
+          <button id="submitLocationButton" class="btn portal-submit-btn" type="button">提出</button>
+          <p id="submitStateText" class="state-text">待機中</p>
+        </div>
+      </section>
+
+      <p class="small secure-note">入力は記録されます。</p>
+    </main>
+  </div>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/secure-common.js"></script>
+  <script src="scripts/mission1-pages.js"></script>
+  <script src="scripts/page-search.js"></script>
+  <script src="scripts/portal-m1.js"></script>
+</body>
+</html>

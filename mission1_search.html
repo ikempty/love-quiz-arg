@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mission1 Search</title>
+  <link rel="stylesheet" href="styles/arg.css">
+</head>
+<body class="theme-secure" data-mission="m1">
+  <div class="page">
+    <header class="secure-topline">
+      <div>
+        <p class="label">MISSION SEARCH</p>
+        <h1 id="searchTitle" class="title"></h1>
+      </div>
+      <span class="status-chip">M1</span>
+    </header>
+
+    <section class="card stack">
+      <div class="inline-row">
+        <input id="searchInput" class="input" type="text" placeholder="資料を検索">
+        <button id="searchButton" class="btn btn-primary" type="button">検索</button>
+      </div>
+      <div class="inline-row">
+        <select id="typeFilter" class="select">
+          <option value="all">Type: All</option>
+          <option value="LOG">LOG</option>
+          <option value="MEMO">MEMO</option>
+          <option value="REPORT">REPORT</option>
+          <option value="LINK">LINK</option>
+        </select>
+      </div>
+      <ul id="searchResults" class="search-results"></ul>
+      <div class="inline-row" style="justify-content:space-between;">
+        <button id="toPortalButton" class="btn btn-sub" type="button">ポータルへ戻る</button>
+        <button id="toSubmitButton" class="btn btn-primary" type="button">提出へ</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/secure-common.js"></script>
+  <script src="scripts/mission-config.js"></script>
+  <script src="scripts/search-engine.js"></script>
+  <script src="scripts/docs-fallback.js"></script>
+  <script src="scripts/docs-loader.js"></script>
+  <script src="scripts/mission-search.js"></script>
+</body>
+</html>

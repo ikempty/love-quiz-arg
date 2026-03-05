@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Quiz | 対戦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/arg.css">
+</head>
+<body class="theme-public">
+  <div class="page">
+    <header class="public-stage-header top-header-right">
+      <a class="public-home-btn" href="index.html">ホーム</a>
+    </header>
+
+    <section id="matchingView" class="card stack matching-view">
+      <p class="small">MATCHMAKING</p>
+      <h2 id="matchingStatus" class="title">対戦相手を検索中...</h2>
+      <p id="matchingHint" class="matching-hint">マッチング中です。</p>
+      <div class="matching-meter" aria-hidden="true">
+        <span id="matchingMeterBar"></span>
+      </div>
+      <article id="matchedCard" class="matched-card" hidden>
+        <p class="small">マッチ成立</p>
+        <h3 id="matchedName">---</h3>
+        <p>対戦開始を押してください。</p>
+      </article>
+      <button id="startBattleButton" class="btn btn-primary" type="button" hidden>対戦開始</button>
+    </section>
+
+    <section id="battleView" class="card stack battle-view" hidden>
+      <div class="battle-top">
+        <article class="duel-side">
+          <p class="small">YOU</p>
+          <strong>あなた</strong>
+          <p id="youScore" class="duel-score">0</p>
+        </article>
+        <article class="duel-center">
+          <p id="roundText" class="round-text">ROUND 1 / 10</p>
+          <p id="timerText" class="timer-text">残り 12.0s</p>
+        </article>
+        <article class="duel-side">
+          <p class="small">RIVAL</p>
+          <strong id="rivalName">---</strong>
+          <p id="rivalScore" class="duel-score">0</p>
+        </article>
+      </div>
+
+      <p id="battleStatus" class="battle-status">問題読み上げ中</p>
+      <p id="questionText" class="quiz-question"></p>
+
+      <div class="inline-row">
+        <button id="buzzButton" class="btn btn-primary buzz-button" type="button">早押し</button>
+        <p id="eventLine" class="state-text">先に押した方が回答権を取ります。</p>
+      </div>
+
+      <div id="choiceGrid" class="quiz-choices" hidden></div>
+      <button id="nextButton" class="btn btn-primary" type="button" hidden>次の問題へ</button>
+    </section>
+
+    <section id="resultCard" class="card stack" hidden>
+      <h2 class="title">RESULT</h2>
+      <p id="resultText"></p>
+      <button id="toHomeButton" class="btn btn-primary" type="button">トップへ戻る</button>
+      <button id="retryButton" class="btn btn-sub" type="button">再チャレンジ</button>
+    </section>
+  </div>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/index-quiz.js"></script>
+</body>
+</html>

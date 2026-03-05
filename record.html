@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Quiz | 記録閲覧</title>
+  <link rel="stylesheet" href="styles/arg.css?v=20260303i">
+</head>
+<body class="theme-secure has-page-search record-page">
+  <div class="page">
+    <div class="page-search-dock">
+      <div class="page-search-shell">
+        <a class="page-search-back" href="portal.html">TOP</a>
+        <input id="globalSearchInput" class="page-search-input" type="text" autocomplete="off" placeholder="Search...">
+        <button id="globalSearchButton" class="page-search-run" type="button">Search</button>
+      </div>
+      <p id="globalSearchState" class="search-inline-state" hidden>無効</p>
+    </div>
+
+    <header class="mission-header">
+      <div class="mission-header-left">MISSION 01</div>
+      <h1 id="recordTitle" class="mission-header-center">Record</h1>
+      <div class="mission-header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <main class="stack">
+      <section class="card stack record-card">
+        <p id="recordSubTitle" class="small"></p>
+        <article id="recordBody" class="record-body"></article>
+        <div id="recordExternalWrap" class="record-external" hidden>
+          <button id="recordExternalButton" class="btn btn-primary" type="button">外部参照を開く</button>
+          <p class="small">外部参照の閲覧も記録されます。</p>
+        </div>
+        <p id="recordFooterNote" class="small record-footnote">閲覧は記録されます。</p>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="scripts/state.js?v=20260302e"></script>
+  <script src="scripts/secure-common.js?v=20260302e"></script>
+  <script src="scripts/mission1-pages.js?v=20260303i"></script>
+  <script src="scripts/page-search.js?v=20260302e"></script>
+  <script src="scripts/record-view.js?v=20260303i"></script>
+</body>
+</html>

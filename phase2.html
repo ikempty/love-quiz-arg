@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phase 2 | Evaluation Session</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="theme-secure">
+  <div class="secure-shell">
+    <header class="secure-header safe-top">
+      <div>
+        <p class="eyebrow secure">Internal Evaluation Node</p>
+        <h1 class="secure-title">Evaluation Session</h1>
+      </div>
+      <div class="label-stack">
+        <span class="status-chip">AUTH: L2</span>
+        <span id="secureConnection" class="status-chip online">LINK NOMINAL</span>
+      </div>
+    </header>
+
+    <main class="secure-main safe-bottom">
+      <section class="panel message-panel" aria-live="polite">
+        <div class="panel-head">
+          <p class="mini-label">SESSION MESSAGE</p>
+          <p id="messageIndex" class="message-index">01 / 03</p>
+        </div>
+        <ul id="messageList" class="message-list">
+          <li class="message-item" data-index="0">
+            <span class="message-step">01</span>
+            <p class="message-line">---</p>
+          </li>
+          <li class="message-item" data-index="1">
+            <span class="message-step">02</span>
+            <p class="message-line">---</p>
+          </li>
+          <li class="message-item" data-index="2">
+            <span class="message-step">03</span>
+            <p class="message-line">---</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel key-panel">
+        <div class="panel-head">
+          <p class="mini-label">KEY VERIFICATION</p>
+          <p id="keywordCount" class="keyword-count">0 / 3</p>
+        </div>
+
+        <div class="key-rows">
+          <article class="key-row is-empty" data-key-id="key01">
+            <label class="key-label" for="key01Input">Key 01</label>
+            <div class="key-controls">
+              <input id="key01Input" class="key-input" type="text" autocomplete="off" maxlength="64" placeholder="キーワードを入力">
+              <button id="key01Doc" class="inline-btn doc-btn" type="button">詳細資料</button>
+            </div>
+            <p class="key-state">未入力</p>
+          </article>
+
+          <article class="key-row is-empty" data-key-id="key02">
+            <label class="key-label" for="key02Input">Key 02</label>
+            <div class="key-controls">
+              <input id="key02Input" class="key-input" type="text" autocomplete="off" maxlength="64" placeholder="キーワードを入力">
+              <button id="key02Doc" class="inline-btn doc-btn" type="button">詳細資料</button>
+            </div>
+            <p class="key-state">未入力</p>
+          </article>
+
+          <article class="key-row is-empty" data-key-id="key03">
+            <label class="key-label" for="key03Input">Key 03</label>
+            <div class="key-controls">
+              <input id="key03Input" class="key-input" type="text" autocomplete="off" maxlength="64" placeholder="キーワードを入力">
+              <button id="key03Doc" class="inline-btn doc-btn" type="button">詳細資料</button>
+            </div>
+            <p class="key-state">未入力</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="secure-footer safe-bottom">
+      <p id="finalStateText" class="final-state-text">キー照合待機中</p>
+      <button id="finalExamButton" class="action-btn secure final-btn" type="button" disabled>
+        最終試験に進む
+      </button>
+    </footer>
+  </div>
+
+  <script src="scripts/phase2.js"></script>
+</body>
+</html>

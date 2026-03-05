@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mission2 View</title>
+  <link rel="stylesheet" href="styles/arg.css">
+</head>
+<body class="theme-secure" data-mission="m2">
+  <div class="page">
+    <header class="secure-topline">
+      <div>
+        <p class="label">MISSION VIEW</p>
+        <h1 class="title">Document Viewer</h1>
+      </div>
+      <span id="viewType" class="status-chip">--</span>
+    </header>
+
+    <section class="card stack">
+      <h2 id="viewTitle" class="doc-title"></h2>
+      <p id="viewBody" class="doc-body"></p>
+
+      <div class="inline-row">
+        <input id="inPageSearchInput" class="input" type="text" placeholder="ページ内検索">
+        <button id="inPagePrev" class="btn btn-sub" type="button">前</button>
+        <button id="inPageNext" class="btn btn-sub" type="button">次</button>
+        <span id="inPageHitText" class="small">0 / 0</span>
+      </div>
+
+      <div id="externalWrap" class="card" hidden>
+        <p class="small">外部参照</p>
+        <button id="externalOpen" class="btn btn-primary" type="button">外部リンクを開く</button>
+      </div>
+
+      <div>
+        <p class="small">関連資料</p>
+        <ul id="relatedList" class="related-list"></ul>
+      </div>
+
+      <div class="inline-row" style="justify-content:space-between;">
+        <button id="backButton" class="btn btn-sub" type="button">検索へ戻る</button>
+        <button id="submitButton" class="btn btn-primary" type="button">提出へ</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/secure-common.js"></script>
+  <script src="scripts/mission-config.js"></script>
+  <script src="scripts/search-engine.js"></script>
+  <script src="scripts/docs-fallback.js"></script>
+  <script src="scripts/docs-loader.js"></script>
+  <script src="scripts/mission-view.js"></script>
+</body>
+</html>

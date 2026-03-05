@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Quiz | Access Gate</title>
+  <link rel="stylesheet" href="styles/arg.css">
+</head>
+<body class="theme-secure">
+  <div class="page">
+    <header class="secure-topline">
+      <div>
+        <p class="label">ENTRY TERMINAL</p>
+        <h1 class="title gate-head-title">Access Gate</h1>
+      </div>
+      <span class="status-chip">MONITORING</span>
+    </header>
+
+    <section class="card stack">
+      <p>KEYWORD を入力してください。</p>
+      <input id="gateInput" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="コードを入力 [14 9 14 5][6 9 22 5][19 9 24]">
+      <div class="gate-hints">
+        <p class="gate-hint-line">[15 14 5] = 1</p>
+        <p class="gate-hint-line">[20 23 15] = 2</p>
+      </div>
+      <p class="small">All inputs are logged.</p>
+      <div id="gateVerifyBlock" class="gate-verify" hidden>
+        <p id="gateVerifyLabel" class="gate-verify-label">照合中...</p>
+        <div class="gate-verify-meter" aria-hidden="true">
+          <span id="gateVerifyMeter"></span>
+        </div>
+      </div>
+      <p id="gateMessage" class="state-text">待機中</p>
+      <button id="gateSubmit" class="btn btn-primary" type="button">送信</button>
+      <button id="gateBack" class="btn btn-sub" type="button">戻る</button>
+    </section>
+  </div>
+
+  <dialog id="gateConfirmDialog" class="gate-confirm-dialog">
+    <article class="gate-confirm-card">
+      <h2 class="gate-confirm-title">
+        <span class="chromatic" data-text="警告">警告</span>
+      </h2>
+      <p class="gate-confirm-copy">
+        <span class="chromatic chromatic-body" data-text="この先へ進むと、引き戻すことは出来ません。">この先へ進むと、引き戻すことは出来ません。</span>
+      </p>
+      <div class="gate-confirm-actions">
+        <button id="gateConfirmProceed" class="btn btn-primary" type="button">OK</button>
+        <button id="gateConfirmCancel" class="btn btn-sub" type="button">戻る</button>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/gate.js"></script>
+</body>
+</html>
