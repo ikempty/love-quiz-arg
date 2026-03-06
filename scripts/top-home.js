@@ -73,7 +73,7 @@
       detailMode: "operation",
       actionLabel: "[Xに投稿]",
       actionType: "tweet",
-      tweetText: "Loveクイズに挑戦してね！#Loveクイズ"
+      tweetText: "Loveクイズに挑戦！#Loveクイズ \nhttps://note.com/ikempty/n/n9d97f8419949"
     }
   ];
 
@@ -122,7 +122,9 @@
     if (appState && appState.finalAccepted) {
       return POST_CLEAR_MESSAGES.map((message) => ({ ...message }));
     }
-    messages.unshift({ ...INVITE_MESSAGE });
+    if (appState && appState.invited) {
+      messages.unshift({ ...INVITE_MESSAGE });
+    }
     return messages;
   }
 
@@ -201,7 +203,6 @@
                 <li>名称差の理由を開示してはならない。</li>
               </ul>
             </section>
-            <p>備考：投稿・閲覧・誘導は記録対象。照会・撤回は受理しない。</p>
           </div>
         </div>
       `;
@@ -395,9 +396,7 @@
         <div class="notice-detail-body">
           <section class="notice-pdf-surface">
             <article class="tpl-report-sheet notice-appointment-report">
-              <p class="tpl-report-kicker">CONFIDENTIAL REPORT</p>
               <h2>採用通知書</h2>
-              <p class="tpl-report-sub">機密選抜プログラム / 採用確定通知</p>
               <div class="tpl-report-rows">
                 <div class="tpl-report-row"><span>通知番号</span><strong>LVD-HR-260219-01</strong></div>
                 <div class="tpl-report-row"><span>宛先</span><strong>候補者本人（識別ID：C-███）</strong></div>
@@ -405,27 +404,14 @@
                 <div class="tpl-report-row"><span>状態</span><strong>有効（撤回不可）</strong></div>
               </div>
               <div class="notice-appointment-section">
-                <p>貴殿は所定の評価手順を完了し、任用基準を満たした。</p>
+                <p>貴殿は所定の任用基準を満たした。</p>
                 <p>本通知は発行時点で効力を有し、照会・異議申立・撤回は受理しない。</p>
-              </div>
-              <div class="notice-appointment-section">
-                <p>任務区分</p>
-                <ul>
-                  <li>情報隔離／証跡保全／連鎖阻止</li>
-                </ul>
-              </div>
-              <div class="notice-appointment-section">
-                <p>連絡方式</p>
-                <ul>
-                  <li>閉域端末のみ（口頭再構成禁止）</li>
-                </ul>
               </div>
               <div class="notice-appointment-section">
                 <p>遵守事項</p>
                 <ul>
-                  <li>閲覧・入力・滞在・離脱は全て記録対象</li>
                   <li>転記・複製・共有・外部言及を禁ずる</li>
-                  <li>違反兆候は事前通知なく監査系統へ移送</li>
+                  <li>違反兆候は事前通知なく監査系統より<span class="invite-redact invite-redact-2" aria-hidden="true"></span>される。</li>
                 </ul>
               </div>
             </article>

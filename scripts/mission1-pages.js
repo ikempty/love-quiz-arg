@@ -43,8 +43,8 @@
           rows: [
             ["作成日", "2/17"],
             ["分類", "大規模失踪 / 禁忌"],
-            ["取扱", "非公開 / 秘密裏 至急対策案件"],
-            ["ステータス", "緊急処置中"],
+            ["取扱", "非公開・緊急度：高"],
+            ["ステータス", "緊急対処中"],
             ["管理番号", "RSTR-███"]
           ]
         },
@@ -58,12 +58,14 @@
             text: "某会員制レストランに接触した人物が、消息を断つ事案が複数確認されている。当該施設の所在地は公開されておらず、予約導線も不明である。"
           },
           {
-            type: "bulletGroup",
-            title: "2. 確認情報",
+            type: "paragraph",
+            text: "2. 確認情報"
+          },
+          {
+            type: "bulletList",
             items: [
               "運用形態：会員制・紹介制。入退店導線は、紹介者経由。",
-              "連絡断絶のタイミング：入店後 20〜40分に集中。",
-              "第三者遮断：共有・連絡が第三者へ届く前に、連絡経路が遮断される傾向。"
+              "連絡断絶のタイミング：入店後 20〜40分に集中。"
             ]
           },
           {
@@ -79,17 +81,15 @@
             text: "4. 評価（リスク）"
           },
           {
-            type: "bulletGroup",
-            title: "不用意な公開は以下を招き得る：",
+            type: "paragraph",
+            text: "不用意な公開は以下を招き得るため、本件は非公開に緊急事案として取り扱う。"
+          },
+          {
+            type: "bulletList",
             items: [
-              "無関係施設への誤爆・攻撃",
               "噂の増幅による模倣・愉快犯の誘発",
               "関係者（紹介者・来訪者）の追加被害"
             ]
-          },
-          {
-            type: "note",
-            text: "よって本件は公開処理を停止し、████で非公開に緊急時案として取り扱う。"
           }
         ],
         footerNote: "閲覧は記録されます。"
@@ -144,209 +144,105 @@
         templateType: "org_chart_with_details",
         orgChart: {
           initialNodeId: "k2b",
-          attach: "ORG_SNIP_11B.pdf",
-          label: "外部露出禁止／複製禁止／照会不可／閲覧記録対象",
-          viewLogged: "VIEW LOGGED",
-          comments: [
-            "通常ルートを外す。",
-            "語彙を減らす。証跡は残す。説明は残さない。",
-            "例外理由は端末に残さない。"
-          ],
           keywordLabel: "運用規程参照",
           keywordShortcut: "ORD-Δ7",
           nodes: [
-            { id: "lavender", label: "公███部 特務対処室（Lave███）", subLabel: "外部非開示", parentId: null },
-            { id: "k2b", label: "運用課（K2-β）", subLabel: "通称: K2-β", parentId: "lavender" },
-            { id: "unit11", label: "介入班（UNIT-11）", subLabel: "案件運用ハブ", parentId: "k2b" },
-            { id: "team-11b", label: "高影響運用チーム（11B）", subLabel: "非公開案件", parentId: "unit11" },
-            { id: "team-sline", label: "静穏線チーム（S-LINE）", subLabel: "接触経路秘匿", parentId: "unit11" },
-            { id: "team-x", label: "露出遮断チーム（X-Control）", subLabel: "露出導線の切断", parentId: "unit11" },
-            { id: "vault06", label: "証跡保全班（Vault-06）", subLabel: "原文・外部参照保全", parentId: "k2b" },
-            { id: "lexops", label: "語彙管理班（LexOps）", subLabel: "置換・差替え", parentId: "k2b" },
-            { id: "k3d", label: "監査・例外課（K3-Δ）", subLabel: "監査統制", parentId: "lavender" },
-            { id: "audit12", label: "行動ログ監査班（Audit-12）", subLabel: "閲覧/入力/逡巡/離脱", parentId: "k3d" },
-            { id: "exception-desk", label: "手続凍結班（Exception Desk）", subLabel: "例外凍結", parentId: "k3d" },
-            { id: "transfer-desk", label: "分類移送班（Transfer Desk）", subLabel: "無通告移送", parentId: "k3d" }
+            { id: "lavender", label: "公███部 特務対処室（Lave███）", parentId: null },
+            { id: "k2b", label: "運用課（K2-β）", parentId: "lavender" },
+            { id: "unit11", label: "介入調整係（■■■■■■■）", parentId: "k2b" },
+            { id: "sline", label: "情報源保護係（■■■■■■）", parentId: "k2b" },
+            { id: "vault06", label: "原本保管係（■■■■■■■■）", parentId: "k2b" },
+            { id: "lexops", label: "文言管理係（■■■■■■）", parentId: "k2b" }
           ],
           detailsMap: {
             "lavender": {
               title: "公███部 特務対処室（Lave███）",
               purpose: [
-                "表に出せない重大影響案件の収束（拡散前）"
+                "重大案件を非公開で収束させる。"
               ],
               roles: [
-                "隔離・保全・監査を統合運用"
+                "隔離と保全の方針を決める。"
               ],
               authorities: [
-                "通常手順からの分離運用（詳細は権限外）"
+                "通常手順から切り離して運用できる。"
               ],
               notes: [
-                "外部露出禁止／照会不可／閲覧記録対象"
+                "必要最小限の共有で進める。"
               ]
             },
             "k2b": {
               title: "運用課（K2-β）",
               purpose: [
-                "閉域運用で接触と露出を最小化"
+                "案件処理を閉域で進める。"
               ],
               roles: [
-                "介入の統制／保全の起動／語彙管理の指示"
+                "関係部署の動きを調整する。"
               ],
               authorities: [
-                "閲覧権限の再編、遮断措置の発動、保全庫への封緘指示"
+                "閲覧権限の変更と遮断指示を出す。"
               ],
               notes: [
-                "通知は原則しない（必要なら結果のみ）"
+                "通知は原則行わない。"
               ]
             },
             "unit11": {
-              title: "介入班（UNIT-11）",
+              title: "介入調整係（■■■■■■■）",
               purpose: [
-                "案件運用の実行ハブ"
+                "対象先との接触を最小限に保つ。"
               ],
               roles: [
-                "関係者の接触制御／最小語彙での連絡／導線整理"
+                "連絡導線の整理。"
               ],
               authorities: [
-                "接触制限、連絡語彙制限"
+                "接触制限の実施。"
               ],
               notes: [
-                "口頭再構成は禁止"
+                "口頭での再構成は禁止。"
               ]
             },
-            "team-11b": {
-              title: "高影響運用チーム（11B）",
+            "sline": {
+              title: "情報源保護係（■■■■■■）",
               purpose: [
-                "公開で連鎖する案件を非公開で処理"
+                "情報源の秘匿を維持する。"
               ],
               roles: [
-                "断片の整理／収束判断材料化"
+                "経路のマスク処理。"
               ],
               authorities: [
-                "公開文面に含める情報の範囲指定"
+                "照会制限の設定。"
               ],
               notes: [
-                "場所・名称は火種になり得る"
-              ]
-            },
-            "team-sline": {
-              title: "静穏線チーム（S-LINE）",
-              purpose: [
-                "情報源・接触経路の秘匿"
-              ],
-              roles: [
-                "再照会抑止／経路マスク"
-              ],
-              authorities: [
-                "照会制限・再接触制限（理由は表示しない）"
-              ],
-              notes: [
-                "筋道（根拠）を渡さない"
-              ]
-            },
-            "team-x": {
-              title: "露出遮断チーム（X-Control）",
-              purpose: [
-                "外部露出の切断と再露出防止"
-              ],
-              roles: [
-                "拡散導線の遮断／参照経路の閉鎖"
-              ],
-              authorities: [
-                "無通告の遮断措置"
-              ],
-              notes: [
-                "保全（残す）とは別ライン"
+                "根拠は必要以上に開示しない。"
               ]
             },
             "vault06": {
-              title: "証跡保全班（Vault-06）",
+              title: "原本保管係（■■■■■■■■）",
               purpose: [
-                "原文・外部参照・一次断片の保全"
+                "原本と一次記録を保全する。"
               ],
               roles: [
-                "封緘・保管／閲覧権限の分離"
+                "保管と閲覧分離。"
               ],
               authorities: [
-                "復号権限の限定（詳細は権限外）"
+                "復号権限の限定。"
               ],
               notes: [
-                "理由は端末に残さない"
+                "理由は端末に残さない。"
               ]
             },
             "lexops": {
-              title: "語彙管理班（LexOps）",
+              title: "文言管理係（■■■■■■）",
               purpose: [
-                "語彙増幅を抑え二次被害を防ぐ"
+                "公開文面の語句を統制する。"
               ],
               roles: [
-                "公開文面の置換・差替え（人物名/店名/場所手掛かり/刺激語彙）"
+                "外向け文面の置換と差替え。"
               ],
               authorities: [
-                "外向け文面の差替え指示"
+                "公開前文書の修正指示。"
               ],
               notes: [
-                "対応表は残さない"
-              ]
-            },
-            "k3d": {
-              title: "監査・例外課（K3-Δ）",
-              purpose: [
-                "監査と例外措置の統制"
-              ],
-              roles: [
-                "行動ログ監査／凍結／移送の統括"
-              ],
-              authorities: [
-                "例外凍結（理由は端末に残さない）"
-              ],
-              notes: [
-                "説明より証跡"
-              ]
-            },
-            "audit12": {
-              title: "行動ログ監査班（Audit-12）",
-              purpose: [
-                "監査に必要な行動証跡を確保"
-              ],
-              roles: [
-                "ログ監査"
-              ],
-              authorities: [
-                "監査系への自動転送"
-              ],
-              notes: [
-                "通知・説明・再照会は原則なし（共通）"
-              ]
-            },
-            "exception-desk": {
-              title: "手続凍結班（Exception Desk）",
-              purpose: [
-                "例外時の処理停止と抑制"
-              ],
-              roles: [
-                "凍結"
-              ],
-              authorities: [
-                "凍結適用の決裁直送"
-              ],
-              notes: [
-                "通知・説明・再照会は原則なし（共通）"
-              ]
-            },
-            "transfer-desk": {
-              title: "分類移送班（Transfer Desk）",
-              purpose: [
-                "違反兆候の隔離先移送"
-              ],
-              roles: [
-                "無通告移送"
-              ],
-              authorities: [
-                "移送先への直接引き渡し"
-              ],
-              notes: [
-                "通知・説明・再照会は原則なし（共通）"
+                "対応表は残さない。"
               ]
             }
           }
@@ -359,19 +255,16 @@
         date: "2/18",
         templateType: "policy",
         meta: {
-          "文書": "ORD-Δ7 抜粋",
+          "文書": "運用規定（ORD-Δ7） より一部抜粋",
           "用途": "対内運用",
           "改訂": "r4.2"
         },
         bodySections: [
-          { no: "第1条", title: "取扱対象", text: "拡散で秩序を毀損し得る情報、及び接触者の記録断片を対象とする。真偽の判断は後回しとする。" },
-          { no: "第2条", title: "初動隔離", text: "対象は通知なく隔離する。隔離理由は段階で分離し、閲覧権限を即時再編する。" },
-          { no: "第3条", title: "語彙置換", text: "固有名詞・地名・関係語は置換語へ変換する。原文は保全庫へ封緘し、復号権限は███に限定する。" },
-          { no: "第4条", title: "記録義務", text: "閲覧・入力・転記・逡巡時間・離脱時刻を含む全操作を記録する。記録停止の申請は受理しない。" },
-          { no: "第5条", title: "例外運用", text: "影響が重大な場合、通常手続きは凍結できる。適用理由は監査へ直送し、当該端末には残さない。" },
-          { no: "第6条", title: "禁則", text: "外部言及、私的複製、口頭再構成を禁ず。違反兆候は事前警告なく██分類へ移送する。" },
-          { no: "第7条", title: "終端処理", text: "違反時処置の詳細は閲覧権限外。通知・説明・再照会は原則実施しない。" },
-          { no: "第8条", title: "受理台帳", text: "対象は受理台帳へ登録し、管理番号・区分・状態を付与する。台帳は権限でマスクされ、解除理由は表示しない。" }
+          { no: "第1条（目的）", title: "", text: "■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■。" },
+          { no: "第2条（保全）", title: "", text: "■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■。" },
+          { no: "第3条（外部公開に伴う置換）", title: "", text: "取り扱う情報が外部に公開される場合は■■■■■に基づき置換する。置換前後が分かる一覧（対応表）は作成しない。" },
+          { no: "第4条（記録）", title: "", text: "■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■はすべて記録する。" },
+          { no: "第5条（登録）", title: "", text: "対象は受理台帳へ登録し、管理番号・区分・状態を付与する。" }
         ],
         footerNote: "閲覧は記録されます。"
       },
@@ -381,28 +274,26 @@
         date: "2/18",
         templateType: "ledger",
         ledger: {
+          subjectOnly: true,
           ui: {
             topTitle: "受理台帳",
             sessionLabel: "セッション",
             viewLabel: "閲覧",
             clearanceLabel: "権限",
-            leftHead: "台帳 / 受理 / 非公開",
+            leftHead: "台帳 / 受理",
             rowsLabel: "件数",
             filterAriaLabel: "台帳フィルタ（無効）",
             tsLabel: "受付時刻",
             tableHeaders: {
-              ts: "時刻",
-              cat: "区分",
-              subj: "件名",
-              caseCode: "管理番号",
-              stat: "STATUS"
+              subj: "件名"
             }
           },
+          hideTs: true,
           statTextMap: {
-            AVAILABLE: "AVAILABLE",
+            AVAILABLE: "OPEN",
             SEALED: "SEALED",
-            REDACTED: "REDACTED",
-            MASKED: "MASKED"
+            REDACTED: "SEALED",
+            MASKED: "SEALED"
           },
           statusBar: {
             clearance: "K2-β",
@@ -414,21 +305,21 @@
           selectedCase: "THR-0██",
           openCaseHint: "",
           rows: [
-            { rowId: "THR-0██", ts: "D-03 00:41", cat: "NP", subj: "大規模傷害予告 / 模倣誘発", case: "THR-0██", stat: "SEALED" },
-            { rowId: "VIP-1██", ts: "D-03 00:58", cat: "NP", subj: "重要人物脅迫 / 影響評価", case: "VIP-1██", stat: "SEALED" },
-            { rowId: "CAS-2██", ts: "D-03 01:12", cat: "NP", subj: "未報道死者 / 情報遮断", case: "CAS-2██", stat: "REDACTED" },
-            { rowId: "TRN-3██", ts: "D-03 01:27", cat: "NP", subj: "公共交通異常 / パニック連鎖", case: "TRN-3██", stat: "SEALED" },
-            { rowId: "SRC-4██", ts: "D-03 01:44", cat: "NP", subj: "潜入協力者露見 / 保護移送", case: "SRC-4██", stat: "MASKED" },
-            { rowId: "EVT-0██", ts: "D-03 02:03", cat: "NP", subj: "偽情報起点 / 群集誘導（広域）", case: "EVT-0██", stat: "SEALED" },
-            { rowId: "LEX-5██", ts: "D-03 02:19", cat: "NP", subj: "危険語彙漏えい / 封じ込め（急）", case: "LEX-5██", stat: "SEALED" },
-            { rowId: "RSTR-113", ts: "D-03 02:33", cat: "大規模失踪/禁忌", subj: "会員制飲食 / 失踪", case: "RSTR-113", stat: "AVAILABLE" },
-            { rowId: "MED-2██", ts: "D-03 02:47", cat: "NP", subj: "編集映像 / 放送異常（連鎖）", case: "MED-2██", stat: "REDACTED" },
-            { rowId: "ID-4██", ts: "D-03 03:05", cat: "NP", subj: "なりすまし / 識別攪乱（多重）", case: "ID-4██", stat: "SEALED" },
-            { rowId: "INT-7██", ts: "D-03 03:22", cat: "NP", subj: "内部トレース / 漏えい経路（深部）", case: "INT-7██", stat: "MASKED" },
-            { rowId: "CCTV-██", ts: "D-03 03:39", cat: "NP", subj: "監視ヒット / カメラ空白（要注意）", case: "CCTV-██", stat: "SEALED" },
-            { rowId: "WEB-6██", ts: "D-03 03:51", cat: "NP", subj: "重複サイト / ミラー痕跡（誘導）", case: "WEB-6██", stat: "REDACTED" },
-            { rowId: "PHY-1██", ts: "D-03 04:08", cat: "NP", subj: "無記名搬入 / 物理投棄（高危険）", case: "PHY-1██", stat: "SEALED" },
-            { rowId: "PR-2██", ts: "D-03 04:26", cat: "NP", subj: "報道草案 / 語彙置換（指示）", case: "PR-2██", stat: "SEALED" }
+            { rowId: "THR-0██", ts: "D-03 00:41", cat: "非公開", subj: "大規模傷害予告 / 模倣誘発", case: "THR-0██", stat: "SEALED" },
+            { rowId: "VIP-1██", ts: "D-03 00:58", cat: "非公開", subj: "重要人物脅迫 / 影響評価", case: "VIP-1██", stat: "SEALED" },
+            { rowId: "CAS-2██", ts: "D-03 01:12", cat: "非公開", subj: "未報道死者 / 情報遮断", case: "CAS-2██", stat: "SEALED" },
+            { rowId: "TRN-3██", ts: "D-03 01:27", cat: "非公開", subj: "公共交通異常 / パニック連鎖", case: "TRN-3██", stat: "SEALED" },
+            { rowId: "SRC-4██", ts: "D-03 01:44", cat: "非公開", subj: "潜入協力者露見 / 保護移送", case: "SRC-4██", stat: "SEALED" },
+            { rowId: "EVT-0██", ts: "D-03 02:03", cat: "非公開", subj: "偽情報起点 / 群集誘導（広域）", case: "EVT-0██", stat: "SEALED" },
+            { rowId: "LEX-5██", ts: "D-03 02:19", cat: "非公開", subj: "危険語彙漏えい / 封じ込め（急）", case: "LEX-5██", stat: "SEALED" },
+            { rowId: "RSTR-113", ts: "D-03 02:33", cat: "公開", subj: "会員制飲食 / 失踪・禁忌", case: "RSTR-113", stat: "AVAILABLE" },
+            { rowId: "MED-2██", ts: "D-03 02:47", cat: "非公開", subj: "編集映像 / 放送異常（連鎖）", case: "MED-2██", stat: "SEALED" },
+            { rowId: "ID-4██", ts: "D-03 03:05", cat: "非公開", subj: "なりすまし / 識別攪乱（多重）", case: "ID-4██", stat: "SEALED" },
+            { rowId: "INT-7██", ts: "D-03 03:22", cat: "非公開", subj: "内部トレース / 漏えい経路（深部）", case: "INT-7██", stat: "SEALED" },
+            { rowId: "CCTV-██", ts: "D-03 03:39", cat: "非公開", subj: "監視ヒット / カメラ空白（要注意）", case: "CCTV-██", stat: "SEALED" },
+            { rowId: "WEB-6██", ts: "D-03 03:51", cat: "非公開", subj: "重複サイト / ミラー痕跡（誘導）", case: "WEB-6██", stat: "SEALED" },
+            { rowId: "PHY-1██", ts: "D-03 04:08", cat: "非公開", subj: "無記名搬入 / 物理投棄（高危険）", case: "PHY-1██", stat: "SEALED" },
+            { rowId: "PR-2██", ts: "D-03 04:26", cat: "非公開", subj: "報道草案 / 語彙置換（指示）", case: "PR-2██", stat: "SEALED" }
           ],
           previewMap: {
             "THR-0██": {
@@ -463,7 +354,7 @@
                 { label: "区分", value: "非公開" },
                 { label: "担当", value: "MASKED" },
                 { label: "経路", value: "通常ルート外" },
-                { label: "詳細", value: "REDACTED" }
+                { label: "詳細", value: "SEALED" }
               ],
               stamps: ["受理済", "黒塗り"]
             },
@@ -487,7 +378,7 @@
                 { label: "区分", value: "非公開" },
                 { label: "担当", value: "MASKED" },
                 { label: "経路", value: "通常ルート外" },
-                { label: "詳細", value: "MASKED" }
+                { label: "詳細", value: "SEALED" }
               ],
               stamps: ["受理済", "秘匿"]
             },
@@ -519,8 +410,8 @@
               title: "受理控え（プレビュー）",
               fields: [
                 { label: "管理番号", value: "RSTR-113" },
-                { label: "件名", value: "会員制飲食 / 失踪" },
-                { label: "区分", value: "大規模失踪/禁忌" },
+                { label: "件名", value: "会員制飲食 / 失踪・禁忌" },
+                { label: "区分", value: "公開" },
                 { label: "担当", value: "七篠", strike: true },
                 { label: "経路", value: "通常ルート外" },
                 { label: "注記", value: "語彙を増幅させないこと" }
@@ -535,7 +426,7 @@
                 { label: "区分", value: "非公開" },
                 { label: "担当", value: "MASKED" },
                 { label: "経路", value: "通常ルート外" },
-                { label: "詳細", value: "REDACTED" }
+                { label: "詳細", value: "SEALED" }
               ],
               stamps: ["受理済", "黒塗り"]
             },
@@ -559,7 +450,7 @@
                 { label: "区分", value: "非公開" },
                 { label: "担当", value: "MASKED" },
                 { label: "経路", value: "通常ルート外" },
-                { label: "詳細", value: "MASKED" }
+                { label: "詳細", value: "SEALED" }
               ],
               stamps: ["受理済", "秘匿"]
             },
@@ -583,7 +474,7 @@
                 { label: "区分", value: "非公開" },
                 { label: "担当", value: "MASKED" },
                 { label: "経路", value: "通常ルート外" },
-                { label: "詳細", value: "REDACTED" }
+                { label: "詳細", value: "SEALED" }
               ],
               stamps: ["受理済", "黒塗り"]
             },
@@ -616,8 +507,8 @@
             title: "受理控え（プレビュー）",
             fields: [
               { label: "管理番号", value: "RSTR-113" },
-              { label: "件名", value: "会員制レストラン失踪" },
-              { label: "区分", value: "大規模失踪/禁忌" },
+              { label: "件名", value: "会員制飲食 / 失踪・禁忌" },
+              { label: "区分", value: "公開" },
               { label: "担当", value: "七篠", strike: true },
               { label: "経路", value: "通常ルート外" },
               { label: "注記", value: "語彙を増幅させないこと" }
@@ -726,7 +617,6 @@
         reportSheet: {
           kicker: "OFFICIAL APPOINTMENT NOTICE",
           title: "採用通知書",
-          subtitle: "機密選抜プログラム / 採用確定通知",
           rows: [
             ["通知番号", "LVD-HR-260219-01"],
             ["宛先", "候補者本人（識別ID：C-███）"],
@@ -737,7 +627,7 @@
         bodySections: [
           {
             type: "paragraph",
-            text: "貴殿は所定の評価手順を完了し、任用基準を満たした。"
+            text: "貴殿は所定の任用基準を満たした。"
           },
           {
             type: "paragraph",
@@ -745,25 +635,10 @@
           },
           {
             type: "bulletGroup",
-            title: "任務区分",
-            items: [
-              "情報隔離／証跡保全／連鎖阻止"
-            ]
-          },
-          {
-            type: "bulletGroup",
-            title: "連絡方式",
-            items: [
-              "閉域端末のみ（口頭再構成禁止）"
-            ]
-          },
-          {
-            type: "bulletGroup",
             title: "遵守事項",
             items: [
-              "閲覧・入力・滞在・離脱は全て記録対象",
               "転記・複製・共有・外部言及を禁ずる",
-              "違反兆候は事前通知なく監査系統へ移送"
+              "違反兆候は事前通知なく監査系統より■■■される。"
             ]
           }
         ],
@@ -782,51 +657,54 @@
         missingList: {
           title: "失踪者リスト（内部転記）",
           summary: [
-            "会員制飲食案件に紐づく失踪者情報の抜粋。",
-            "氏名・職業・所属は██処理。識別可能情報は限定表示。",
-            "下記は時系列整列済み。原本は別保全庫。"
+            "会員制飲食案件に紐づく失踪者情報の抜粋。"
           ],
-          note: "顔写真は保全規程により非表示。シルエットのみ表示。",
+          note: "",
           entries: [
             {
-              id: "M-01",
-              alias: "対象者A（仮）",
-              ageRange: "30代前半",
-              lastSeen: "2/12 22:14 / 深大区周辺",
-              status: "調査継続",
-              note: "予約導線は紹介経由。入店後 34分で通信断絶。"
+              id: "K.T.",
+              alias: "K.T.",
+              job: "資産家",
+              ageRange: "50代",
+              lastSeen: "本形町 代沢市 周辺",
+              status: "行方不明",
+              note: ""
             },
             {
-              id: "M-02",
-              alias: "対象者B（仮）",
-              ageRange: "20代後半",
-              lastSeen: "2/13 21:58 / 本形町東側",
-              status: "調査継続",
-              note: "案内文は置換語混在。終端メッセージは同型パターン。"
+              id: "Y.H.",
+              alias: "Y.H.",
+              job: "俳優",
+              ageRange: "30代",
+              lastSeen: "本形町深大区 周辺",
+              status: "行方不明",
+              note: ""
             },
             {
-              id: "M-03",
-              alias: "対象者C（仮）",
-              ageRange: "40代前半",
-              lastSeen: "2/14 23:06 / 深大区第3ブロック",
-              status: "照合中",
-              note: "退店記録なし。監視映像は██フレーム欠落。"
+              id: "T.O.",
+              alias: "T.O.",
+              job: "クリエイター",
+              ageRange: "20代",
+              lastSeen: "本形町深大区 周辺",
+              status: "行方不明",
+              note: ""
             },
             {
-              id: "M-04",
-              alias: "対象者D（仮）",
-              ageRange: "30代後半",
-              lastSeen: "2/15 22:41 / 本形町中央",
-              status: "照合中",
-              note: "紹介者IDは使い捨て。連絡先は48分後に失効。"
+              id: "K.H.",
+              alias: "K.H.",
+              job: "スポーツ選手",
+              ageRange: "30代",
+              lastSeen: "渋谷町 高円市 周辺",
+              status: "行方不明",
+              note: ""
             },
             {
-              id: "M-05",
-              alias: "対象者E（仮）",
-              ageRange: "20代前半",
-              lastSeen: "2/16 20:19 / 深大区南側",
-              status: "保全中",
-              note: "外部公開禁止。語彙置換前ログは監査側へ移管済。"
+              id: "七篠",
+              alias: "七篠",
+              job: "■■■■",
+              ageRange: "40代",
+              lastSeen: "本形町 代沢市 周辺",
+              status: "連絡不能",
+              note: "調査継続中に連絡不能。■■■■■された可能性。"
             }
           ]
         },
@@ -856,7 +734,7 @@
         },
         bodySections: [
           { side: "left", name: "予約客", text: "███から「CONFORME」を紹介いただきました。店はどこにありますか？" },
-          { side: "right", name: "シェフ", text: "[Con-Phi-2-5] [CHe-Pro-3-5] 町 [CHe-Pro-2-17] [CHe-Not-4-16] 区 [Con-Phi-郭]" },
+          { side: "right", name: "シェフ", text: "[Con-Phi-3-5] [CHe-Pro-3-5] 町 [CHe-Pro-2-17] [CHe-Not-4-16] 区 [CHe-Pro-造]" },
           { side: "left", name: "予約客", text: "どういうことでしょうか…？" },
           {
             type: "chatLink",

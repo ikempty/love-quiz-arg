@@ -1,58 +1,51 @@
-(function () {
-  const PASS_SCORE = 8;
-  const PASS_STREAK = 5;
-  const ROUND_DURATION_MS = 12000;
+﻿(function () {
+  "use strict";
+
+  const PASS_SCORE = 7;
+  const MATCH_QUESTION_COUNT = 10;
+  const QUESTION_POOL_SIZE = 100;
+  const ROUND_DURATION_MS = 10000;
   const READ_INTERVAL_MS = 220;
   const MATCHING_STEP_MS = 620;
 
-  const OPPONENT_NAMES = [
-    "佐藤 太郎",
-    "鈴木 花子",
-    "高橋 健太",
-    "田中 美咲",
-    "伊藤 翔太",
-    "渡辺 優奈",
-    "山本 大輔",
-    "中村 彩花",
-    "小林 直樹",
-    "加藤 里奈",
-    "吉田 悠人",
-    "山田 萌",
-    "佐々木 拓海",
-    "山口 奈々",
-    "松本 海斗",
-    "井上 結衣",
-    "木村 蓮",
-    "林 葵",
-    "清水 亮介",
-    "斎藤 紗季"
+  const OPPONENT_NAMES_NICK = [
+    "そら",
+    "ひなた",
+    "みなと",
+    "さつき",
+    "こはる",
+    "れん",
+    "あおい",
+    "ゆず",
+    "しおり",
+    "かなで",
+    "なつ",
+    "つむぎ",
+    "いおり",
+    "ゆう",
+    "まひろ",
+    "りん",
+    "あかり",
+    "のあ",
+    "ひより",
+    "るい",
+    "さく",
+    "みお",
+    "ことね",
+    "あさひ",
+    "すず",
+    "はる",
+    "ゆい",
+    "ほのか",
+    "かい",
+    "なぎ"
   ];
 
-  const QUESTIONS = [
-    {
-      text: "「類義語」の意味として正しいものはどれ？",
-      choices: ["反対の意味の言葉", "似た意味の言葉", "音が同じ言葉", "外国語の言葉"],
-      correct: 1
-    },
-    {
-      text: "「敬語」のうち、相手を高めて表すのはどれ？",
-      choices: ["尊敬語", "謙譲語", "丁寧語", "俗語"],
-      correct: 0
-    },
+  const FALLBACK_QUESTIONS = [
     {
       text: "日本の首都はどこ？",
       choices: ["大阪", "東京", "京都", "横浜"],
       correct: 1
-    },
-    {
-      text: "食物連鎖で最初にエネルギーを取り込むのは？",
-      choices: ["消費者", "分解者", "生産者", "捕食者"],
-      correct: 2
-    },
-    {
-      text: "国会は何を行う機関？",
-      choices: ["法律を作る", "裁判をする", "行政を行う", "警察を動かす"],
-      correct: 0
     },
     {
       text: "水の化学式は？",
@@ -65,43 +58,18 @@
       correct: 1
     },
     {
-      text: "good の比較級は？",
+      text: "goodの比較級は？",
       choices: ["gooder", "better", "best", "more good"],
       correct: 1
     },
     {
       text: "選挙で投票できる年齢は日本では原則何歳以上？",
-      choices: ["16歳", "18歳", "20歳", "25歳"],
+      choices: ["16", "18", "20", "25"],
       correct: 1
     },
     {
       text: "「AED」は主に何のための機器？",
       choices: ["消火", "自動体外式除細動", "血圧測定", "体温測定"],
-      correct: 1
-    },
-    {
-      text: "日本で一番面積が大きい都道府県は？",
-      choices: ["北海道", "岩手県", "長野県", "新潟県"],
-      correct: 0
-    },
-    {
-      text: "空気中で最も多い気体は？",
-      choices: ["酸素", "窒素", "二酸化炭素", "水素"],
-      correct: 1
-    },
-    {
-      text: "2, 4, 8, 16… 次の数は？",
-      choices: ["18", "24", "30", "32"],
-      correct: 3
-    },
-    {
-      text: "「I have a pen.」の意味は？",
-      choices: ["私はペンを持っています", "私はペンを買います", "私はペンが好きです", "私はペンをなくしました"],
-      correct: 0
-    },
-    {
-      text: "地震のとき机の下に入る主な目的は？",
-      choices: ["眠るため", "落下物から身を守る", "逃げ遅れるため", "声を出すため"],
       correct: 1
     }
   ];
@@ -149,6 +117,7 @@
       countdownTimer: null,
       opponentBuzzTimer: null,
       roundStartMs: 0,
+      countdownStarted: false,
       remainingMs: ROUND_DURATION_MS,
       revealIndex: 0,
       plan: null
@@ -168,6 +137,30 @@
       [next[i], next[j]] = [next[j], next[i]];
     }
     return next;
+  }
+
+  function createQuizSet() {
+    const rawBank = (window.QuestionBank && Array.isArray(window.QuestionBank.QUESTION_BANK))
+      ? window.QuestionBank.QUESTION_BANK
+      : [];
+
+    const normalizedBank = rawBank
+      .filter((item) => item && typeof item.text === "string" && Array.isArray(item.choices))
+      .map((item) => ({
+        text: item.text,
+        choices: item.choices.slice(0, 4),
+        correct: Number(item.correctIndex)
+      }))
+      .filter((item) => Number.isInteger(item.correct) && item.correct >= 0 && item.correct < item.choices.length);
+
+    const source = normalizedBank.length >= MATCH_QUESTION_COUNT ? normalizedBank : FALLBACK_QUESTIONS;
+    const poolSize = Math.max(
+      MATCH_QUESTION_COUNT,
+      Math.min(QUESTION_POOL_SIZE, source.length)
+    );
+
+    const pool = shuffle(source).slice(0, poolSize);
+    return shuffle(pool).slice(0, Math.min(MATCH_QUESTION_COUNT, pool.length));
   }
 
   function setViewportUnit() {
@@ -200,44 +193,15 @@
     ui.roundText.textContent = `ROUND ${state.roundIndex + 1} / ${state.quizSet.length}`;
   }
 
-  function updateTimerUi(remainingMs) {
-    const sec = Math.max(0, remainingMs) / 1000;
-    ui.timerText.textContent = `残り ${sec.toFixed(1)}s`;
-    if (sec <= 3) {
-      ui.timerText.classList.add("danger");
-    } else {
-      ui.timerText.classList.remove("danger");
-    }
+  function updateTimerUi(ms) {
+    const seconds = (ms / 1000).toFixed(1);
+    ui.timerText.textContent = `残り ${seconds}s`;
+    ui.timerText.classList.toggle("danger", ms <= 3000);
   }
 
   function renderQuestionPartial() {
     const question = state.quizSet[state.roundIndex];
     ui.questionText.textContent = question.text.slice(0, state.round.revealIndex);
-  }
-
-  function createOpponentPlan(question) {
-    const textLen = question.text.length;
-    const readEndMs = textLen * READ_INTERVAL_MS;
-    const willBuzz = Math.random() < (0.54 + state.opponentSkill * 0.35);
-    const earlyBias = Math.random();
-    let buzzAtMs = null;
-
-    if (willBuzz) {
-      if (earlyBias < 0.45) {
-        buzzAtMs = 1200 + Math.random() * Math.min(3000, readEndMs);
-      } else if (earlyBias < 0.85) {
-        buzzAtMs = 2200 + Math.random() * 4200;
-      } else {
-        buzzAtMs = 4600 + Math.random() * 2500;
-      }
-      buzzAtMs = Math.min(buzzAtMs, ROUND_DURATION_MS - 2500);
-    }
-
-    return {
-      buzzAtMs,
-      thinkMs: 700 + Math.random() * 1500,
-      correct: Math.random() < state.opponentSkill
-    };
   }
 
   function renderChoices() {
@@ -259,6 +223,70 @@
     Array.from(ui.choiceGrid.querySelectorAll("button")).forEach((button) => {
       button.disabled = true;
     });
+  }
+
+  function setChoicesEnabled(enabled) {
+    Array.from(ui.choiceGrid.querySelectorAll("button")).forEach((button) => {
+      button.disabled = !enabled;
+    });
+  }
+
+  function ensureChoicesVisible() {
+    if (ui.choiceGrid.hidden || ui.choiceGrid.children.length === 0) {
+      renderChoices();
+    }
+  }
+
+  function paintOpponentAnswer(isCorrect, answerIndex, revealCorrect = true) {
+    const question = state.quizSet[state.roundIndex];
+    const buttons = Array.from(ui.choiceGrid.querySelectorAll("button"));
+    buttons.forEach((button, idx) => {
+      button.classList.remove("opponent-pick");
+      if (revealCorrect && idx === question.correct) {
+        button.classList.add("correct");
+      }
+      if (idx === answerIndex) {
+        button.classList.add("opponent-pick");
+        if (!isCorrect && idx !== question.correct) {
+          button.classList.add("wrong");
+        }
+      }
+    });
+  }
+
+  function createOpponentPlan(question) {
+    const willBuzz = Math.random() < (0.72 + (state.opponentSkill - 0.5) * 0.35);
+    const buzzAtMs = willBuzz
+      ? Math.floor(1300 + Math.random() * 3600)
+      : null;
+
+    const correct = Math.random() < state.opponentSkill;
+    const choices = question.choices.length;
+    const answerIndex = correct
+      ? question.correct
+      : (() => {
+          const candidate = Math.floor(Math.random() * choices);
+          return candidate === question.correct
+            ? (candidate + 1) % choices
+            : candidate;
+        })();
+
+    return {
+      buzzAtMs,
+      thinkMs: 700 + Math.random() * 1500,
+      correct,
+      answerIndex
+    };
+  }
+
+  function startCountdownIfNeeded() {
+    if (state.round.countdownStarted || state.round.ended) {
+      return;
+    }
+    state.round.roundStartMs = Date.now();
+    state.round.countdownStarted = true;
+    state.round.remainingMs = ROUND_DURATION_MS;
+    updateTimerUi(ROUND_DURATION_MS);
   }
 
   function endRound(finalEvent) {
@@ -303,7 +331,7 @@
       state.playerStreak += 1;
       state.maxStreak = Math.max(state.maxStreak, state.playerStreak);
       endRound({
-        text: "○ +1",
+        text: "○ 正解",
         type: "good",
         status: "○ あなたが正解"
       });
@@ -311,14 +339,14 @@
     }
 
     state.playerStreak = 0;
-    setStatus("× あなたが不正解", "bad");
-    setEvent("相手の回答待ち...", "bad");
+    setStatus("× あなたが誤答", "bad");
+    setEvent("相手の再判定を待機中...", "bad");
     followAfterPlayerWrong();
   }
 
   function followAfterPlayerWrong() {
     const willOpponentTry = Math.random() < 0.82;
-    const waitMs = 550 + Math.random() * 1450;
+    const waitMs = 1550 + Math.random() * 1450;
 
     state.round.opponentBuzzTimer = setTimeout(() => {
       if (state.round.ended) {
@@ -327,34 +355,48 @@
 
       if (!willOpponentTry) {
         endRound({
-          text: "× ノーポイント",
+          text: "× 決着なし",
           status: "相手は押しませんでした"
         });
         return;
       }
 
       setStatus("相手が押した！", "bad");
-      setEvent("相手が考え中...", "");
+      setEvent("相手が解答中...", "");
+      ensureChoicesVisible();
+      setChoicesEnabled(false);
 
       state.round.opponentBuzzTimer = setTimeout(() => {
         if (state.round.ended) {
           return;
         }
 
+        const question = state.quizSet[state.roundIndex];
         const correct = Math.random() < (state.opponentSkill - 0.05);
+        const answerIndex = correct
+          ? question.correct
+          : (() => {
+              const candidate = Math.floor(Math.random() * question.choices.length);
+              return candidate === question.correct
+                ? (candidate + 1) % question.choices.length
+                : candidate;
+            })();
+
+        paintOpponentAnswer(correct, answerIndex);
+
         if (correct) {
           state.opponentScore += 1;
           endRound({
             text: "× 相手が正解",
             type: "bad",
-            status: "× あなたが不正解 / 相手+1"
+            status: "あなたが誤答 / 相手 +1"
           });
           return;
         }
 
         endRound({
-          text: "× 相手も不正解",
-          status: "× あなたが不正解 / 相手も失敗"
+          text: "× 相手も誤答",
+          status: "あなたが誤答 / 相手も失敗"
         });
       }, 700 + Math.random() * 1300);
     }, waitMs);
@@ -369,12 +411,20 @@
     clearInterval(state.round.readTimer);
     ui.buzzButton.disabled = true;
     setStatus("相手が押した！", "bad");
-    setEvent("相手が考え中...", "");
+    setEvent("相手が解答中...", "");
+    ensureChoicesVisible();
+    setChoicesEnabled(false);
 
     state.round.opponentBuzzTimer = setTimeout(() => {
       if (state.round.ended) {
         return;
       }
+
+      paintOpponentAnswer(
+        state.round.plan.correct,
+        state.round.plan.answerIndex,
+        state.round.plan.correct
+      );
 
       if (state.round.plan.correct) {
         state.playerStreak = 0;
@@ -390,9 +440,10 @@
       state.round.buzzOwner = null;
       state.round.playerCanAnswer = true;
       ui.buzzButton.disabled = true;
-      renderChoices();
-      setStatus("相手が誤答。あなたに回答権", "good");
-      setEvent("4択から回答してください", "good");
+      setChoicesEnabled(true);
+      startCountdownIfNeeded();
+      setStatus("相手が誤答。あなたに解答権", "good");
+      setEvent("4択から選択してください", "good");
     }, state.round.plan.thinkMs);
   }
 
@@ -406,8 +457,9 @@
     clearTimeout(state.round.opponentBuzzTimer);
     state.round.playerCanAnswer = true;
     setStatus("あなたが早押し！", "good");
-    setEvent("4択から回答してください", "good");
+    setEvent("4択から選択してください", "good");
     renderChoices();
+    setChoicesEnabled(true);
     ui.buzzButton.disabled = true;
   }
 
@@ -418,7 +470,8 @@
     state.round.playerCanAnswer = false;
     state.round.buzzOwner = null;
     state.round.revealIndex = 0;
-    state.round.roundStartMs = Date.now();
+    state.round.roundStartMs = 0;
+    state.round.countdownStarted = false;
     state.round.remainingMs = ROUND_DURATION_MS;
     state.round.plan = createOpponentPlan(state.quizSet[state.roundIndex]);
 
@@ -429,7 +482,7 @@
     ui.nextButton.hidden = true;
     ui.buzzButton.disabled = false;
     setStatus("問題読み上げ中");
-    setEvent("先に押した方が回答権を取ります。", "");
+    setEvent("先に押した方が解答権を取れます", "");
     ui.questionText.textContent = "";
 
     state.round.readTimer = setInterval(() => {
@@ -444,7 +497,8 @@
       if (state.round.revealIndex >= text.length) {
         clearInterval(state.round.readTimer);
         state.round.readTimer = null;
-        setStatus("読み上げ完了。回答受付中");
+        setStatus("読み上げ完了。残り10秒");
+        startCountdownIfNeeded();
       }
     }, READ_INTERVAL_MS);
 
@@ -453,19 +507,23 @@
     }
 
     state.round.countdownTimer = setInterval(() => {
+      if (!state.round.countdownStarted || state.round.ended) {
+        return;
+      }
+
       const elapsed = Date.now() - state.round.roundStartMs;
       const remaining = Math.max(0, ROUND_DURATION_MS - elapsed);
       state.round.remainingMs = remaining;
       updateTimerUi(remaining);
 
-      if (remaining > 0 || state.round.ended) {
+      if (remaining > 0) {
         return;
       }
 
       state.playerStreak = 0;
       endRound({
         text: "時間切れ",
-        status: "このラウンドはノーポイント"
+        status: "このラウンドは決着なし"
       });
     }, 100);
   }
@@ -476,7 +534,7 @@
     ui.battleView.hidden = true;
     ui.resultCard.hidden = false;
 
-    const passed = state.playerScore >= PASS_SCORE || state.maxStreak >= PASS_STREAK;
+    const passed = state.playerScore >= PASS_SCORE && state.playerScore > state.opponentScore;
     window.ArgState.update((snapshot) => {
       snapshot.activity_log.quizAttempts += 1;
       snapshot.activity_log.quizCorrect += state.playerScore;
@@ -485,10 +543,12 @@
       }
     });
 
-    if (passed) {
-      ui.resultText.textContent = `あなた ${state.playerScore} - ${state.opponentScore} ${state.opponentName} で勝利。通知ボックスに招待が届きました。`;
+    if (state.playerScore > state.opponentScore) {
+      ui.resultText.textContent = `対戦終了: あなた ${state.playerScore} - ${state.opponentScore} ${state.opponentName}（勝利）`;
+    } else if (state.playerScore < state.opponentScore) {
+      ui.resultText.textContent = `対戦終了: あなた ${state.playerScore} - ${state.opponentScore} ${state.opponentName}（敗北）`;
     } else {
-      ui.resultText.textContent = `あなた ${state.playerScore} - ${state.opponentScore} ${state.opponentName}。今回は条件未達です。`;
+      ui.resultText.textContent = `対戦終了: あなた ${state.playerScore} - ${state.opponentScore} ${state.opponentName}（引き分け）`;
     }
   }
 
@@ -502,7 +562,7 @@
     state.opponentScore = 0;
     state.playerStreak = 0;
     state.maxStreak = 0;
-    state.quizSet = shuffle(QUESTIONS).slice(0, 10);
+    state.quizSet = createQuizSet();
     startRound();
   }
 
@@ -515,11 +575,11 @@
     ui.matchingView.hidden = false;
     ui.startBattleButton.hidden = true;
     ui.matchedCard.hidden = true;
-    ui.matchingStatus.textContent = "対戦相手を検索中...";
+    ui.matchingStatus.textContent = "対戦相手を探索中...";
     ui.matchingHint.textContent = "マッチング中です。";
     ui.matchingMeterBar.style.width = "5%";
 
-    const selected = randomChoice(OPPONENT_NAMES);
+    const selected = randomChoice(OPPONENT_NAMES_NICK);
     state.opponentName = selected;
     state.opponentSkill = 0.5 + Math.random() * 0.35;
 

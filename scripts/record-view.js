@@ -124,6 +124,10 @@
         const items = (section.items || []).map((item) => `<li>${escapeHtmlWithRedaction(item)}</li>`).join("");
         return `<section class="tpl-doc-group"><h3>${escapeHtmlWithRedaction(section.title)}</h3><ul>${items}</ul></section>`;
       }
+      if (section.type === "bulletList") {
+        const items = (section.items || []).map((item) => `<li>${escapeHtmlWithRedaction(item)}</li>`).join("");
+        return `<section class="tpl-doc-list"><ul>${items}</ul></section>`;
+      }
       if (section.type === "paragraph") {
         return `<p>${escapeHtmlWithRedaction(section.text)}</p>`;
       }
@@ -373,8 +377,8 @@
       return `
         <li class="tpl-orgx-node-wrap">
           <button type="button" class="tpl-orgx-node" data-org-node-id="${escapeHtml(node.id)}" aria-pressed="false">
-            <strong>${escapeHtml(node.label || "")}</strong>
-            ${node.subLabel ? `<span>${escapeHtml(node.subLabel)}</span>` : ""}
+            <strong>${escapeHtmlWithRedaction(node.label || "")}</strong>
+            ${node.subLabel ? `<span>${escapeHtmlWithRedaction(node.subLabel)}</span>` : ""}
           </button>
           ${children.length ? `<ul class="tpl-orgx-children">${children.map(renderNode).join("")}</ul>` : ""}
         </li>
@@ -382,54 +386,25 @@
     }
 
     const rootNodes = childrenMap.get("__root__") || [];
-    const commentsHtml = (chart.comments || [])
-      .map((line) => `<li>${escapeHtml(line)}</li>`)
-      .join("");
     const keywordShortcut = String(chart.keywordShortcut || "").trim();
     const keywordLabel = String(chart.keywordLabel || "運用規程参照");
-    const keywordHtml = keywordShortcut
-      ? `<p class="tpl-orgx-keyword">${escapeHtml(keywordLabel)}：<button type="button" class="tpl-orgx-keyword-link" data-orgx-keyword="${escapeHtml(keywordShortcut)}">${escapeHtml(keywordShortcut)}</button></p>`
-      : "";
+    const footerLine = keywordShortcut
+      ? `${keywordLabel}：${keywordShortcut}`
+      : (chart.viewLogged || "VIEW LOGGED");
 
     return `
       <div class="tpl-orgx" data-org-chart>
-        <div class="tpl-orgx-grid">
-          <section class="tpl-orgx-left">
+        <div class="tpl-orgx-grid tpl-orgx-grid-single">
+          <section class="tpl-orgx-left tpl-orgx-left-full">
             <p class="tpl-orgx-left-title">体制図（抜粋）</p>
             <ul class="tpl-orgx-tree">
               ${rootNodes.map(renderNode).join("")}
             </ul>
           </section>
-
-          <aside class="tpl-orgx-right">
-            <p class="tpl-orgx-detail-kicker">役割 / 権限</p>
-            <h3 class="tpl-orgx-detail-title" data-org-detail-title>読み込み中</h3>
-
-            <section class="tpl-orgx-detail-section">
-              <h4>目的</h4>
-              <ul data-org-detail-purpose></ul>
-            </section>
-            <section class="tpl-orgx-detail-section">
-              <h4>役割</h4>
-              <ul data-org-detail-roles></ul>
-            </section>
-            <section class="tpl-orgx-detail-section">
-              <h4>権限</h4>
-              <ul data-org-detail-authorities></ul>
-            </section>
-            <section class="tpl-orgx-detail-section">
-              <h4>運用メモ</h4>
-              <ul data-org-detail-notes></ul>
-            </section>
-          </aside>
         </div>
 
         <footer class="tpl-orgx-footer">
-          <p><strong>ATTACH:</strong> ${escapeHtml(chart.attach || "ORG_SNIP_11B.pdf")}</p>
-          <p><strong>LABEL:</strong> ${escapeHtml(chart.label || "外部露出禁止")}</p>
-          ${commentsHtml ? `<ul class="tpl-orgx-comments">${commentsHtml}</ul>` : ""}
-          ${keywordHtml}
-          <p class="tpl-orgx-viewlog">${escapeHtml(chart.viewLogged || "VIEW LOGGED")}</p>
+          <p class="tpl-orgx-viewlog">${escapeHtml(footerLine)}</p>
         </footer>
       </div>
     `;
@@ -439,8 +414,8 @@
     const rows = (data.bodySections || []).map((article) => {
       return `
         <article class="tpl-policy-article">
-          <h3>${escapeHtml(article.no)} <small>${escapeHtml(article.title)}</small></h3>
-          <p>${escapeHtml(article.text)}</p>
+          <h3>${escapeHtml(article.no)}</h3>
+          <p>${escapeHtmlWithRedaction(article.text)}</p>
         </article>
       `;
     }).join("");
@@ -501,6 +476,8 @@
 
   function renderLedgerTemplate(data) {
     const ledger = data.ledger || {};
+    const hideTs = Boolean(ledger.hideTs);
+    const subjectOnly = Boolean(ledger.subjectOnly);
     const status = ledger.statusBar || {};
     const uiLabels = ledger.ui || {};
     const selected = String(ledger.selectedRowId || ledger.selectedCase || "");
@@ -531,11 +508,14 @@
       const statLabel = statTextMap[stat] || stat;
       return `
         <tr class="ledger-row ${isSelected ? "selected" : ""} ${statClass}" data-row-id="${escapeHtml(rowId)}" tabindex="0" role="button" aria-selected="${isSelected ? "true" : "false"}">
-          <td>${escapeHtml(row.ts || "")}</td>
-          <td>${escapeHtml(row.cat || "")}</td>
-          <td>${escapeHtml(row.subj || "")}</td>
-          <td class="${isAvailable ? "case-open" : "case-muted"}">${escapeHtml(currentCase)}</td>
-          <td class="${escapeHtml(statClass)}">${escapeHtml(statLabel)}</td>
+          ${subjectOnly
+            ? `<td>${escapeHtml(row.subj || "")}</td>`
+            : `${hideTs ? "" : `<td>${escapeHtml(row.ts || "")}</td>`}
+               <td>${escapeHtml(row.cat || "")}</td>
+               <td>${escapeHtml(row.subj || "")}</td>
+               <td class="${isAvailable ? "case-open" : "case-muted"}">${escapeHtml(currentCase)}</td>
+               <td class="${escapeHtml(statClass)}">${escapeHtml(statLabel)}</td>`
+          }
         </tr>
       `;
     }).join("");
@@ -568,11 +548,14 @@
               <table class="tpl-ledger-table">
                 <thead>
                   <tr>
-                    <th>${escapeHtml(tableHeaders.ts || "時刻")}</th>
-                    <th>${escapeHtml(tableHeaders.cat || "区分")}</th>
-                    <th>${escapeHtml(tableHeaders.subj || "件名")}</th>
-                    <th>${escapeHtml(tableHeaders.caseCode || "管理番号")}</th>
-                    <th>${escapeHtml(tableHeaders.stat || "状態")}</th>
+                    ${subjectOnly
+                      ? `<th>${escapeHtml(tableHeaders.subj || "件名")}</th>`
+                      : `${hideTs ? "" : `<th>${escapeHtml(tableHeaders.ts || "時刻")}</th>`}
+                         <th>${escapeHtml(tableHeaders.cat || "区分")}</th>
+                         <th>${escapeHtml(tableHeaders.subj || "件名")}</th>
+                         <th>${escapeHtml(tableHeaders.caseCode || "管理番号")}</th>
+                         <th>${escapeHtml(tableHeaders.stat || "状態")}</th>`
+                    }
                   </tr>
                 </thead>
                 <tbody>
@@ -588,7 +571,7 @@
             <div class="tpl-ledger-preview-box" data-ledger-preview-box>
               ${previewRows}
             </div>
-            <p class="tpl-ledger-preview-ts" data-ledger-preview-ts>${escapeHtml(uiLabels.tsLabel || "受付時刻")}: ${escapeHtml(selectedRow ? selectedRow.ts : "N/A")}</p>
+            ${hideTs ? "" : `<p class="tpl-ledger-preview-ts" data-ledger-preview-ts>${escapeHtml(uiLabels.tsLabel || "受付時刻")}: ${escapeHtml(selectedRow ? selectedRow.ts : "N/A")}</p>`}
           </aside>
         </div>
       </div>
@@ -736,15 +719,33 @@
     const detailsMap = chart.detailsMap || {};
     const nodes = Array.isArray(chart.nodes) ? chart.nodes : [];
     const buttons = Array.from(host.querySelectorAll("[data-org-node-id]"));
+    const keywordButtons = Array.from(host.querySelectorAll("[data-orgx-keyword]"));
+    if (keywordButtons.length) {
+      const searchInput = document.getElementById("globalSearchInput");
+      keywordButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const keyword = String(button.dataset.orgxKeyword || "").trim();
+          if (!keyword) {
+            return;
+          }
+          if (searchInput) {
+            searchInput.value = keyword;
+            searchInput.focus();
+          }
+        });
+      });
+    }
+
+    if (!buttons.length) {
+      return;
+    }
+
     const titleEl = host.querySelector("[data-org-detail-title]");
     const purposeEl = host.querySelector("[data-org-detail-purpose]");
     const rolesEl = host.querySelector("[data-org-detail-roles]");
     const authoritiesEl = host.querySelector("[data-org-detail-authorities]");
     const notesEl = host.querySelector("[data-org-detail-notes]");
-
-    if (!buttons.length || !titleEl || !purposeEl || !rolesEl || !authoritiesEl || !notesEl) {
-      return;
-    }
+    const hasDetailPane = Boolean(titleEl && purposeEl && rolesEl && authoritiesEl && notesEl);
 
     const fallbackNodeId = String(chart.initialNodeId || (nodes[0] && nodes[0].id) || buttons[0].dataset.orgNodeId || "");
     let selectedNodeId = fallbackNodeId;
@@ -758,13 +759,14 @@
 
     function syncSelection(nodeId, focusNode) {
       selectedNodeId = String(nodeId || "");
-      const detail = detailsMap[selectedNodeId] || {};
-
-      titleEl.textContent = detail.title || selectedNodeId || "詳細";
-      renderList(purposeEl, detail.purpose);
-      renderList(rolesEl, detail.roles);
-      renderList(authoritiesEl, detail.authorities);
-      renderList(notesEl, detail.notes);
+      if (hasDetailPane) {
+        const detail = detailsMap[selectedNodeId] || {};
+        titleEl.textContent = detail.title || selectedNodeId || "詳細";
+        renderList(purposeEl, detail.purpose);
+        renderList(rolesEl, detail.roles);
+        renderList(authoritiesEl, detail.authorities);
+        renderList(notesEl, detail.notes);
+      }
 
       buttons.forEach((button) => {
         const active = button.dataset.orgNodeId === selectedNodeId;
@@ -787,23 +789,6 @@
         }
       });
     });
-
-    const keywordButtons = Array.from(host.querySelectorAll("[data-orgx-keyword]"));
-    if (keywordButtons.length) {
-      const searchInput = document.getElementById("globalSearchInput");
-      keywordButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const keyword = String(button.dataset.orgxKeyword || "").trim();
-          if (!keyword) {
-            return;
-          }
-          if (searchInput) {
-            searchInput.value = keyword;
-            searchInput.focus();
-          }
-        });
-      });
-    }
 
     syncSelection(fallbackNodeId, false);
   }
@@ -1394,33 +1379,157 @@
   function renderMissingListTemplate(data) {
     const missing = data.missingList || {};
     const summary = (missing.summary || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
-    const rows = (missing.entries || []).map((entry) => {
+    const entries = Array.isArray(missing.entries) ? missing.entries : [];
+    const selectedId = String(missing.selectedId || (entries[0] && entries[0].id) || "");
+
+    function renderMissingDetailCard(entry) {
+      if (!entry) {
+        return `<p class="tpl-missing-detail-empty">詳細データなし</p>`;
+      }
+      const noteHtml = String(entry.note || "").trim()
+        ? `<p class="tpl-missing-detail-note">${escapeHtmlWithRedaction(entry.note || "")}</p>`
+        : "";
       return `
-        <article class="tpl-missing-row">
-          <div class="tpl-missing-avatar" aria-hidden="true"></div>
-          <div class="tpl-missing-main">
-            <div class="tpl-missing-top">
-              <strong>${escapeHtml(entry.id || "M-██")}</strong>
-              <span>${escapeHtml(entry.status || "調査中")}</span>
-            </div>
-            <p>${escapeHtml(entry.alias || "氏名不詳")} / ${escapeHtml(entry.ageRange || "年齢不詳")} / ${escapeHtml(entry.lastSeen || "最終確認 不明")}</p>
-            <p>${escapeHtml(entry.note || "詳細は保全中。")}</p>
+        <article class="tpl-missing-detail-card">
+          <div class="tpl-missing-detail-head">
+            <strong>${escapeHtml(entry.id || "N/A")}</strong>
+            <span>${escapeHtml(entry.status || "調査中")}</span>
           </div>
+          <dl class="tpl-missing-detail-list">
+            <div><dt>職業</dt><dd>${escapeHtmlWithRedaction(entry.job || "不明")}</dd></div>
+            <div><dt>年代</dt><dd>${escapeHtmlWithRedaction(entry.ageRange || "不明")}</dd></div>
+            <div><dt>最終目撃</dt><dd>${escapeHtmlWithRedaction(entry.lastSeen || "不明")}</dd></div>
+          </dl>
+          ${noteHtml}
+        </article>
+      `;
+    }
+
+    const rows = entries.map((entry) => {
+      const rowId = String(entry.id || "");
+      const isSelected = rowId && selectedId && rowId === selectedId;
+      return `
+        <article class="tpl-missing-row ${isSelected ? "selected" : ""}" data-missing-id="${escapeHtml(rowId)}" tabindex="0" role="button" aria-selected="${isSelected ? "true" : "false"}">
+          <div class="tpl-missing-top">
+            <strong>${escapeHtml(entry.id || "N/A")}</strong>
+            <span>${escapeHtml(entry.status || "調査中")}</span>
+          </div>
+          <p>${escapeHtml(entry.lastSeen || "最終確認 不明")}</p>
         </article>
       `;
     }).join("");
 
+    const selectedEntry = entries.find((entry) => String(entry.id || "") === selectedId) || entries[0] || null;
+
     return `
-      <div class="tpl-missing">
+      <div class="tpl-missing" data-missing-list data-missing-selected-id="${escapeHtml(selectedId)}">
         ${renderMetaList(data.meta)}
         <section class="tpl-missing-summary">
           <h3>${escapeHtml(missing.title || "失踪者リスト（内部転記）")}</h3>
           <ul>${summary}</ul>
           ${missing.note ? `<p class="tpl-missing-note">${escapeHtml(missing.note)}</p>` : ""}
         </section>
-        <section class="tpl-missing-list">${rows}</section>
+        <div class="tpl-missing-board">
+          <section class="tpl-missing-list" data-missing-rows>${rows}</section>
+          <aside class="tpl-missing-detail" data-missing-detail>
+            ${renderMissingDetailCard(selectedEntry)}
+          </aside>
+        </div>
       </div>
     `;
+  }
+
+  function initMissingListInteractions() {
+    if (page.templateType !== "missing_list") {
+      return;
+    }
+
+    const missingWrap = ui.body.querySelector("[data-missing-list]");
+    if (!missingWrap) {
+      return;
+    }
+
+    const entries = (page.missingList && Array.isArray(page.missingList.entries))
+      ? page.missingList.entries
+      : [];
+    const rowEls = Array.from(missingWrap.querySelectorAll(".tpl-missing-row[data-missing-id]"));
+    const detailEl = missingWrap.querySelector("[data-missing-detail]");
+    const rowIds = rowEls.map((rowEl) => rowEl.dataset.missingId || "");
+    let selectedId = String(missingWrap.dataset.missingSelectedId || rowIds[0] || "");
+
+    function renderDetail(entry) {
+      if (!entry) {
+        return `<p class="tpl-missing-detail-empty">詳細データなし</p>`;
+      }
+      const noteHtml = String(entry.note || "").trim()
+        ? `<p class="tpl-missing-detail-note">${escapeHtmlWithRedaction(entry.note || "")}</p>`
+        : "";
+      return `
+        <article class="tpl-missing-detail-card">
+          <div class="tpl-missing-detail-head">
+            <strong>${escapeHtml(entry.id || "N/A")}</strong>
+            <span>${escapeHtml(entry.status || "調査中")}</span>
+          </div>
+          <dl class="tpl-missing-detail-list">
+            <div><dt>職業</dt><dd>${escapeHtmlWithRedaction(entry.job || "不明")}</dd></div>
+            <div><dt>年代</dt><dd>${escapeHtmlWithRedaction(entry.ageRange || "不明")}</dd></div>
+            <div><dt>最終目撃</dt><dd>${escapeHtmlWithRedaction(entry.lastSeen || "不明")}</dd></div>
+          </dl>
+          ${noteHtml}
+        </article>
+      `;
+    }
+
+    function syncSelection(nextId, moveFocus) {
+      const normalized = String(nextId || "");
+      if (!normalized) {
+        return;
+      }
+      selectedId = normalized;
+
+      rowEls.forEach((rowEl) => {
+        const active = rowEl.dataset.missingId === normalized;
+        rowEl.classList.toggle("selected", active);
+        rowEl.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      if (detailEl) {
+        const selectedEntry = entries.find((entry) => String(entry.id || "") === normalized) || null;
+        detailEl.innerHTML = renderDetail(selectedEntry);
+      }
+
+      if (moveFocus) {
+        const selectedEl = rowEls.find((rowEl) => rowEl.dataset.missingId === normalized);
+        if (selectedEl) {
+          selectedEl.focus();
+        }
+      }
+    }
+
+    rowEls.forEach((rowEl) => {
+      rowEl.addEventListener("click", () => {
+        syncSelection(rowEl.dataset.missingId, false);
+      });
+      rowEl.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          syncSelection(rowEl.dataset.missingId, true);
+        }
+      });
+    });
+
+    missingWrap.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+        return;
+      }
+      event.preventDefault();
+      const currentIndex = Math.max(0, rowIds.indexOf(selectedId));
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const nextIndex = Math.min(Math.max(currentIndex + direction, 0), rowIds.length - 1);
+      syncSelection(rowIds[nextIndex], true);
+    });
+
+    syncSelection(selectedId, false);
   }
 
   function renderLogTemplate(data) {
@@ -1629,6 +1738,7 @@
     });
 
     initLedgerInteractions();
+    initMissingListInteractions();
     initOrgChartWithDetails();
     initChatReveal();
     initChatReplay();

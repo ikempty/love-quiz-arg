@@ -26,6 +26,27 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+body::after {
+  content: "このWebサイトの内容はフィクションであり、実在の人物・団体とは一切関係がありません。";
+  position: fixed;
+  left: calc(8px + var(--safe-left));
+  right: calc(8px + var(--safe-right));
+  bottom: calc(2px + var(--safe-bottom));
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: rgba(201, 213, 226, 0.66);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body.theme-public::after {
+  color: rgba(81, 89, 118, 0.56);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.76);
+}
+
 [hidden] {
   display: none !important;
 }
@@ -225,6 +246,10 @@ a.btn {
 .quiz-choice.wrong {
   border-color: #ce7685;
   background: #fff2f4;
+}
+
+.quiz-choice.opponent-pick {
+  box-shadow: inset 0 0 0 2px #5ea0ff;
 }
 
 .quiz-feedback {
@@ -1953,6 +1978,13 @@ a.btn {
   gap: 4px;
 }
 
+.tpl-doc-list ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 4px;
+}
+
 .tpl-doc-group li {
   line-height: 1.66;
 }
@@ -2930,7 +2962,8 @@ a.btn {
   position: relative;
   z-index: 2;
   display: block;
-  width: 100%;
+  width: min(100%, 700px);
+  margin-inline: auto;
   height: auto;
   border-radius: 4px;
   object-fit: contain;
@@ -3515,6 +3548,10 @@ body.is-chat-replay-open .page-search-dock {
   min-height: 380px;
 }
 
+.tpl-orgx-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tpl-orgx-left {
   border-right: 1px solid #20364a;
   padding: 10px;
@@ -3522,6 +3559,10 @@ body.is-chat-replay-open .page-search-dock {
   display: grid;
   gap: 10px;
   align-content: start;
+}
+
+.tpl-orgx-left-full {
+  border-right: none;
 }
 
 .tpl-orgx-left-title {
@@ -4105,6 +4146,13 @@ body.is-chat-replay-open .page-search-dock {
   color: #9eb8ce;
 }
 
+.tpl-missing-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  gap: 8px;
+  align-items: start;
+}
+
 .tpl-missing-list {
   display: grid;
   gap: 8px;
@@ -4116,25 +4164,9 @@ body.is-chat-replay-open .page-search-dock {
   background: #0b1524;
   padding: 10px;
   display: grid;
-  grid-template-columns: 54px 1fr;
-  gap: 10px;
-  align-items: start;
-}
-
-.tpl-missing-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  border: 1px solid #385a76;
-  background:
-    radial-gradient(circle at 52% 30%, #718ca3 0 14px, transparent 15px),
-    radial-gradient(circle at 50% 88%, #5c768d 0 16px, transparent 17px),
-    #102234;
-}
-
-.tpl-missing-main {
-  display: grid;
   gap: 4px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 
 .tpl-missing-top {
@@ -4160,10 +4192,99 @@ body.is-chat-replay-open .page-search-dock {
   background: #102338;
 }
 
-.tpl-missing-main p {
+.tpl-missing-row p {
   margin: 0;
   color: #c8dcf0;
   line-height: 1.55;
+  font-size: 0.86rem;
+}
+
+.tpl-missing-row:hover {
+  border-color: #456b8a;
+  background: #0f1d30;
+}
+
+.tpl-missing-row:focus-visible {
+  outline: 1px solid #7ba9ce;
+  outline-offset: 1px;
+}
+
+.tpl-missing-row.selected {
+  border-color: #6f95b9;
+  background: #12263d;
+  box-shadow: inset 3px 0 0 #85b6df;
+}
+
+.tpl-missing-detail {
+  border: 1px solid #2f506a;
+  border-radius: 4px;
+  background: #0b1524;
+  padding: 10px;
+}
+
+.tpl-missing-detail-card {
+  display: grid;
+  gap: 8px;
+}
+
+.tpl-missing-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tpl-missing-detail-head strong {
+  font-size: 0.98rem;
+}
+
+.tpl-missing-detail-head span {
+  min-height: 22px;
+  border: 1px solid #3b607d;
+  border-radius: 999px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  color: #b7d0e3;
+  background: #102338;
+  font-size: 0.74rem;
+}
+
+.tpl-missing-detail-list {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.tpl-missing-detail-list div {
+  border-bottom: 1px dashed #294963;
+  padding-bottom: 4px;
+  display: grid;
+  gap: 2px;
+}
+
+.tpl-missing-detail-list dt {
+  margin: 0;
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  color: #99b7cf;
+}
+
+.tpl-missing-detail-list dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #d0e2f3;
+}
+
+.tpl-missing-detail-note {
+  margin: 0;
+  color: #c8dcf0;
+  line-height: 1.65;
+}
+
+.tpl-missing-detail-empty {
+  margin: 0;
+  color: #9eb8ce;
 }
 
 .tpl-log {
@@ -5443,13 +5564,8 @@ body.is-final-assessment-open {
     height: 14px;
   }
 
-  .tpl-missing-row {
+  .tpl-missing-board {
     grid-template-columns: 1fr;
-  }
-
-  .tpl-missing-avatar {
-    width: 40px;
-    height: 40px;
   }
 
   .tpl-chat-replay-panel {
