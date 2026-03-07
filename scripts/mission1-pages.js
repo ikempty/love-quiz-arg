@@ -13,10 +13,6 @@
       { keyword: "RSTR-113-A", pageId: "m1-p7" }
     ],
     side: {
-      "失踪": "m1-s1",
-      "公表": "m1-s2",
-      "EXCEPTION": "m1-s3",
-      "Vault-06": "m1-s4",
       "採用通知書": "m1-accept",
       "APPOINTMENT": "m1-accept",
       "RSTR-113-N": "m1-p6n",
